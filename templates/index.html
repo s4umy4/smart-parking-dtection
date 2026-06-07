@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Parking Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">P</span>
+      <h1>Smart Parking <span class="muted">Detection</span></h1>
+    </div>
+    <div class="topbar-actions">
+      <span id="status-pill" class="pill pill-ok">● Live</span>
+      <button id="theme-toggle" class="btn btn-ghost" title="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left: video + editor -->
+    <section class="col col-main">
+      <div class="card">
+        <div class="card-head">
+          <h2>Live Feed</h2>
+          <div class="head-actions">
+            <button id="toggle-boxes" class="btn btn-ghost">Toggle Boxes</button>
+            <button id="snapshot-btn" class="btn">📸 Snapshot</button>
+          </div>
+        </div>
+        <div class="video-wrap">
+          <img id="video" src="{{ url_for('video_feed') }}" alt="Live parking feed" />
+          <!-- Editor canvas overlays the snapshot when editing -->
+          <canvas id="editor-canvas" class="hidden"></canvas>
+        </div>
+        <div id="editor-bar" class="editor-bar hidden">
+          <span class="hint">Click 4 corners per slot. The slot auto-completes after the 4th point.</span>
+          <div class="head-actions">
+            <button id="undo-point" class="btn btn-ghost">Undo Point</button>
+            <button id="clear-slots" class="btn btn-ghost">Clear All</button>
+            <button id="save-slots" class="btn btn-primary">💾 Save Slots</button>
+            <button id="exit-editor" class="btn btn-ghost">Exit</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Video Source</h2></div>
+        <div class="source-grid">
+          <div class="source-item">
+            <label>Webcam index</label>
+            <div class="row">
+              <input id="webcam-index" type="number" value="0" min="0" />
+              <button class="btn" data-source="webcam">Use Webcam</button>
+            </div>
+          </div>
+          <div class="source-item">
+            <label>IP / CCTV / RTSP URL</label>
+            <div class="row">
+              <input id="ip-url" type="text" placeholder="rtsp://user:pass@ip:554/stream" />
+              <button class="btn" data-source="ip">Connect</button>
+            </div>
+          </div>
+          <div class="source-item">
+            <label>Upload video file</label>
+            <div class="row">
+              <input id="file-input" type="file" accept="video/*" />
+              <button id="upload-btn" class="btn">Upload</button>
+            </div>
+          </div>
+          <div class="source-item">
+            <label>Parking slot editor</label>
+            <div class="row">
+              <button id="open-editor" class="btn btn-primary">Open Editor</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: stats + graph -->
+    <aside class="col col-side">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total Slots</span>
+          <span id="stat-total" class="stat-value">--</span>
+        </div>
+        <div class="stat-card stat-occupied">
+          <span class="stat-label">Occupied</span>
+          <span id="stat-occupied" class="stat-value">--</span>
+        </div>
+        <div class="stat-card stat-free">
+          <span class="stat-label">Available</span>
+          <span id="stat-available" class="stat-value">--</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">FPS</span>
+          <span id="stat-fps" class="stat-value">--</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Occupancy</h2></div>
+        <div class="gauge-wrap">
+          <div class="gauge">
+            <svg viewBox="0 0 120 120">
+              <circle class="gauge-bg" cx="60" cy="60" r="52"></circle>
+              <circle id="gauge-fg" class="gauge-fg" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="gauge-text"><span id="gauge-pct">0%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>History</h2>
+          <button id="export-csv" class="btn btn-ghost">⬇ CSV</button>
+        </div>
+        <canvas id="history-chart" height="180"></canvas>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "model_path": "models/yolov8n.pt",
+  "confidence_threshold": 0.30,
+  "iou_threshold": 0.25,
+  "use_center_test": true,
+  "vehicle_classes": [2, 3, 5, 7],
+  "default_source": "static/uploads/sample_parking.mp4",
+  "process_width": 1280,
+  "process_height": 720,
+  "history_max_points": 500,
+  "log_level": "INFO"
+}

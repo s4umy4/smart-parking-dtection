@@ -1,0 +1,15 @@
+# Smart Parking Detection System - Python dependencies
+# Python 3.11+ recommended
+
+# Web framework
+Flask>=3.0
+
+# Computer vision
+opencv-python>=4.10
+numpy>=2.1
+
+# Object detection (YOLOv8). This also pulls in torch/torchvision.
+ultralytics>=8.3
+
+# Utilities
+Pillow>=10.4

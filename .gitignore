@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Model weights (auto-downloaded on first run)
+*.pt
+models/*.pt
+
+# Uploaded media & generated artifacts
+static/uploads/*
+!static/uploads/.gitkeep
+!static/uploads/sample_parking.mp4
+data/*.csv
+
+# OS / editor
+.DS_Store
+desktop.ini
+.vscode/
+.idea/
